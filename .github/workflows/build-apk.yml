@@ -17,10 +17,14 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      # "tools" foi removido do Android SDK e fazia o setup-android falhar.
       - uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
-      - name: Instalar CMake do Android SDK
-        run: sdkmanager "cmake;3.22.1"
+      - name: Instalar componentes do Android SDK
+        run: |
+          sdkmanager --install "platforms;android-34" "build-tools;34.0.0" "cmake;3.22.1" "ndk;27.2.12479018"
 
       - uses: gradle/actions/setup-gradle@v4
         with:
